@@ -1,0 +1,24 @@
+{
+  "commit": "commit_b37878d3407995e41fd3c160fd04d5d0afda1130",
+  "files_checked": 2,
+  "safe_files": 2,
+  "risky_files": 0,
+  "failed_files": 0,
+  "results": [
+    {
+      "file": "dataset\\requests_dataset\\llm_refactored_output\\commit_b37878d3407995e41fd3c160fd04d5d0afda1130\\status_codes_llm.py",
+      "status": "safe",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "issues": []
+    },
+    {
+      "file": "dataset\\requests_dataset\\llm_refactored_output\\commit_b37878d3407995e41fd3c160fd04d5d0afda1130\\_internal_utils_llm.py",
+      "status": "safe",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "issues": []
+    }
+  ],
+  "summary_for_humans": "Validation completed for commit_b37878d3407995e41fd3c160fd04d5d0afda1130. 2 safe file(s), 0 risky file(s), 0 failed file(s)."
+}

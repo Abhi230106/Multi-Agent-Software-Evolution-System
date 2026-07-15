@@ -1,0 +1,7 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "15849947ec4b8b7c3c136a47e950499edfd36921",
+  "selected_core_files": [
+    "src/requests/utils.py"
+  ]
+}

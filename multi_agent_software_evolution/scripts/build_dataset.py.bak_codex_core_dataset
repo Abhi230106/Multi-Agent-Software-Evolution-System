@@ -1,0 +1,65 @@
+import subprocess
+from pathlib import Path
+
+# ---------------- CONFIG ----------------
+REPO_PATH = Path("dataset/requests")   # cloned repo
+OUT_ROOT = Path("dataset/requests_dataset/commits")
+NUM_COMMITS = 50                        # CHANGE THIS IF NEEDED
+# ---------------------------------------
+
+OUT_ROOT.mkdir(parents=True, exist_ok=True)
+
+
+def get_recent_commits():
+    """
+    Returns a list of the most recent commit hashes (oldest → newest)
+    """
+    result = subprocess.run(
+        ["git", "-C", str(REPO_PATH), "rev-list", "--reverse", f"--max-count={NUM_COMMITS}", "HEAD"],
+        capture_output=True,
+        text=True
+    )
+
+    commits = [c.strip() for c in result.stdout.splitlines() if c.strip()]
+    return commits
+
+
+def build_snapshot(commit_hash):
+    commit_dir = OUT_ROOT / f"commit_{commit_hash}"
+    snapshot_dir = commit_dir / "snapshot"
+
+    if snapshot_dir.exists():
+        print(f"Skipping {commit_hash} (already exists)")
+        return
+
+    commit_dir.mkdir(exist_ok=True)
+    snapshot_dir.mkdir(exist_ok=True)
+
+    tar_path = snapshot_dir / "snapshot.tar"
+
+    # Create snapshot
+    with open(tar_path, "wb") as f:
+        subprocess.run(
+            ["git", "-C", str(REPO_PATH), "archive", commit_hash],
+            stdout=f
+        )
+
+    # Extract snapshot
+    subprocess.run(
+        ["tar", "-xf", "snapshot.tar"],
+        cwd=snapshot_dir
+    )
+
+    tar_path.unlink()
+    print(f"Snapshot created for {commit_hash}")
+
+
+if __name__ == "__main__":
+    commits = get_recent_commits()
+
+    print(f"Building dataset for {len(commits)} commits")
+
+    for commit in commits:
+        build_snapshot(commit)
+
+    print("Dataset build complete.")

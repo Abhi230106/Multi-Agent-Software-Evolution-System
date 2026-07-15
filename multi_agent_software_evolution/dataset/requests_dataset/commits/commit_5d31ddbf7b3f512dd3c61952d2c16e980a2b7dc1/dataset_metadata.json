@@ -1,0 +1,7 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "5d31ddbf7b3f512dd3c61952d2c16e980a2b7dc1",
+  "selected_core_files": [
+    "src/requests/models.py"
+  ]
+}

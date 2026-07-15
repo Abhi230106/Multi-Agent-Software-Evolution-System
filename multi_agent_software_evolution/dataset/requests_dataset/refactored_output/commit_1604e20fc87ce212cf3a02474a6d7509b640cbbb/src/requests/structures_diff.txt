@@ -1,0 +1,18 @@
+--- before.py
++++ after.py
+@@ -8,7 +8,6 @@
+ from collections import OrderedDict
+ 
+ from .compat import Mapping, MutableMapping
+-
+ 
+ class CaseInsensitiveDict(MutableMapping):
+     """A case-insensitive ``dict``-like object.
+@@ -79,7 +78,6 @@
+     def __repr__(self):
+         return str(dict(self.items()))
+ 
+-
+ class LookupDict(dict):
+     """Dictionary lookup object."""
+ 

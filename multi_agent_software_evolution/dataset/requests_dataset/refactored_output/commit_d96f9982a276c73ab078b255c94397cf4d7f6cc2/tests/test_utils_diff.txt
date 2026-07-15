@@ -1,0 +1,286 @@
+--- before.py
++++ after.py
+@@ -45,7 +45,6 @@
+ 
+ from .compat import StringIO, cStringIO
+ 
+-
+ class TestSuperLen:
+     @pytest.mark.parametrize(
+         "stream, value",
+@@ -151,7 +150,6 @@
+         """Ensure that objects without any length methods default to 0"""
+         assert super_len(object()) == 0
+ 
+-
+ class TestToKeyValList:
+     @pytest.mark.parametrize(
+         "value, expected",
+@@ -168,7 +166,6 @@
+     def test_invalid(self):
+         with pytest.raises(ValueError):
+             to_key_val_list("string")
+-
+ 
+ class TestUnquoteHeaderValue:
+     @pytest.mark.parametrize(
+@@ -186,7 +183,6 @@
+ 
+     def test_is_filename(self):
+         assert unquote_header_value('"\\\\Comp\\Res"', True) == "\\\\Comp\\Res"
+-
+ 
+ class TestGetEnvironProxies:
+     """Ensures that IP addresses are correctly matches with ranges
+@@ -252,7 +248,6 @@
+         no_proxy = "192.168.1.1,requests.com"
+         assert get_environ_proxies(url, no_proxy=no_proxy) != {}
+ 
+-
+ class TestIsIPv4Address:
+     def test_valid(self):
+         assert is_ipv4_address("8.8.8.8")
+@@ -260,7 +255,6 @@
+     @pytest.mark.parametrize("value", ("8.8.8.8.8", "localhost.localdomain"))
+     def test_invalid(self, value):
+         assert not is_ipv4_address(value)
+-
+ 
+ class TestIsValidCIDR:
+     def test_valid(self):
+@@ -279,14 +273,12 @@
+     def test_invalid(self, value):
+         assert not is_valid_cidr(value)
+ 
+-
+ class TestAddressInNetwork:
+     def test_valid(self):
+         assert address_in_network("192.168.1.1", "192.168.1.0/24")
+ 
+     def test_invalid(self):
+         assert not address_in_network("172.16.0.1", "192.168.1.0/24")
+-
+ 
+ class TestGuessFilename:
+     @pytest.mark.parametrize(
+@@ -309,7 +301,6 @@
+         assert result == value
+         assert isinstance(result, expected_type)
+ 
+-
+ class TestExtractZippedPaths:
+     @pytest.mark.parametrize(
+         "path",
+@@ -339,7 +330,6 @@
+     def test_invalid_unc_path(self):
+         path = r"\\localhost\invalid\location"
+         assert extract_zipped_paths(path) == path
+-
+ 
+ class TestContentEncodingDetection:
+     def test_none(self):
+@@ -372,7 +362,6 @@
+         """.strip()
+         assert get_encodings_from_content(content) == ["HTML5", "HTML4", "XML"]
+ 
+-
+ class TestGuessJSONUTF:
+     @pytest.mark.parametrize(
+         "encoding",
+@@ -407,12 +396,10 @@
+         data = "\ufeff{}".encode(encoding)
+         assert guess_json_utf(data) == expected
+ 
+-
+ USER = PASSWORD = "%!*'();:@&=+$,/?#[] "
+ ENCODED_USER = compat.quote(USER, "")
+ ENCODED_PASSWORD = compat.quote(PASSWORD, "")
+ 
+-
+ @pytest.mark.parametrize(
+     "url, auth",
+     (
+@@ -439,7 +426,6 @@
+ )
+ def test_get_auth_from_url(url, auth):
+     assert get_auth_from_url(url) == auth
+-
+ 
+ @pytest.mark.parametrize(
+     "uri, expected",
+@@ -460,7 +446,6 @@
+     """See: https://github.com/psf/requests/issues/2356"""
+     assert requote_uri(uri) == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "uri, expected",
+     (
+@@ -479,7 +464,6 @@
+ def test_unquote_unreserved(uri, expected):
+     assert unquote_unreserved(uri) == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "mask, expected",
+     (
+@@ -490,7 +474,6 @@
+ )
+ def test_dotted_netmask(mask, expected):
+     assert dotted_netmask(mask) == expected
+-
+ 
+ http_proxies = {
+     "http": "http://http.proxy",
+@@ -505,7 +488,6 @@
+     "http://some.host": "http://some.host.proxy",
+     "all": "socks5://http.proxy",
+ }
+-
+ 
+ @pytest.mark.parametrize(
+     "url, expected, proxies",
+@@ -532,7 +514,6 @@
+     """Make sure we can select per-host proxies correctly."""
+     assert select_proxy(url, proxies) == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "value, expected",
+     (
+@@ -542,7 +523,6 @@
+ )
+ def test_parse_dict_header(value, expected):
+     assert parse_dict_header(value) == expected
+-
+ 
+ @pytest.mark.parametrize(
+     "value, expected",
+@@ -607,7 +587,6 @@
+ def test__parse_content_type_header(value, expected):
+     assert _parse_content_type_header(value) == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "value, expected",
+     (
+@@ -621,7 +600,6 @@
+ )
+ def test_get_encoding_from_headers(value, expected):
+     assert get_encoding_from_headers(value) == expected
+-
+ 
+ @pytest.mark.parametrize(
+     "value, length",
+@@ -641,7 +619,6 @@
+     else:
+         assert len(list(iter_slices(value, 1))) == length
+ 
+-
+ @pytest.mark.parametrize(
+     "value, expected",
+     (
+@@ -664,7 +641,6 @@
+ def test_parse_header_links(value, expected):
+     assert parse_header_links(value) == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "value, expected",
+     (
+@@ -681,7 +657,6 @@
+ def test_prepend_scheme_if_needed(value, expected):
+     assert prepend_scheme_if_needed(value, "http") == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "value, expected",
+     (
+@@ -692,7 +667,6 @@
+ )
+ def test_to_native_string(value, expected):
+     assert to_native_string(value) == expected
+-
+ 
+ @pytest.mark.parametrize(
+     "url, expected",
+@@ -707,7 +681,6 @@
+ )
+ def test_urldefragauth(url, expected):
+     assert urldefragauth(url) == expected
+-
+ 
+ @pytest.mark.parametrize(
+     "url, expected",
+@@ -738,7 +711,6 @@
+     )
+     assert should_bypass_proxies(url, no_proxy=None) == expected
+ 
+-
+ @pytest.mark.parametrize(
+     "url, expected",
+     (
+@@ -760,7 +732,6 @@
+         should_bypass_proxies(url, no_proxy=None)
+         proxy_bypass.assert_called_once_with(expected)
+ 
+-
+ @pytest.mark.parametrize(
+     "cookiejar",
+     (
+@@ -777,7 +748,6 @@
+     cookies = {cookie.name: cookie.value for cookie in cj}
+     assert cookiedict == cookies
+ 
+-
+ @pytest.mark.parametrize(
+     "value, expected",
+     (
+@@ -788,7 +758,6 @@
+ )
+ def test_unicode_is_ascii(value, expected):
+     assert unicode_is_ascii(value) is expected
+-
+ 
+ @pytest.mark.parametrize(
+     "url, expected",
+@@ -810,7 +779,6 @@
+     no_proxy = "192.168.0.0/24,127.0.0.1,localhost.localdomain,172.16.1.1"
+     # Test 'no_proxy' argument
+     assert should_bypass_proxies(url, no_proxy=no_proxy) == expected
+-
+ 
+ @pytest.mark.skipif(os.name != "nt", reason="Test only on Windows")
+ @pytest.mark.parametrize(
+@@ -864,7 +832,6 @@
+     monkeypatch.setattr(winreg, "QueryValueEx", QueryValueEx)
+     assert should_bypass_proxies(url, None) == expected
+ 
+-
+ @pytest.mark.skipif(os.name != "nt", reason="Test only on Windows")
+ def test_should_bypass_proxies_win_registry_bad_values(monkeypatch):
+     """Tests for function should_bypass_proxies to check if proxy
+@@ -897,7 +864,6 @@
+     monkeypatch.setattr(winreg, "QueryValueEx", QueryValueEx)
+     assert should_bypass_proxies("http://172.16.1.1/", None) is False
+ 
+-
+ @pytest.mark.parametrize(
+     "env_name, value",
+     (
+@@ -914,7 +880,6 @@
+         assert os.environ.get(env_name) == value
+ 
+     assert os.environ == environ_copy
+-
+ 
+ def test_set_environ_raises_exception():
+     """Tests set_environ will raise exceptions in context when the
+@@ -924,7 +889,6 @@
+             raise Exception("Expected exception")
+ 
+     assert "Expected exception" in str(exception.value)
+-
+ 
+ @pytest.mark.skipif(os.name != "nt", reason="Test only on Windows")
+ def test_should_bypass_proxies_win_registry_ProxyOverride_value(monkeypatch):

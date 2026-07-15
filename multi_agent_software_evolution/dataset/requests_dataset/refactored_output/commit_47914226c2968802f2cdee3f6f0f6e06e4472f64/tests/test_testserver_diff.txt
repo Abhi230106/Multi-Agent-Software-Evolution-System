@@ -1,0 +1,10 @@
+--- before.py
++++ after.py
+@@ -6,7 +6,6 @@
+ 
+ import requests
+ from tests.testserver.server import Server
+-
+ 
+ class TestTestServer:
+     def test_basic(self):

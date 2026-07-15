@@ -1,0 +1,8 @@
+--- before.py
++++ after.py
+@@ -1,5 +1,4 @@
+ import requests.adapters
+-
+ 
+ def test_request_url_trims_leading_path_separators():
+     """See also https://github.com/psf/requests/issues/6643."""

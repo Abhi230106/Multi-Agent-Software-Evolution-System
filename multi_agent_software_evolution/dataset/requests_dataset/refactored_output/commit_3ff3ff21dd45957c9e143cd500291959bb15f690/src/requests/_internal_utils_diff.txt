@@ -1,0 +1,18 @@
+--- before.py
++++ after.py
+@@ -21,7 +21,6 @@
+     str: _HEADER_VALIDATORS_STR,
+ }
+ 
+-
+ def to_native_string(string, encoding="ascii"):
+     """Given a string object, regardless of type, returns a representation of
+     that string in the native string type, encoding and decoding where
+@@ -33,7 +32,6 @@
+         out = string.decode(encoding)
+ 
+     return out
+-
+ 
+ def unicode_is_ascii(u_string):
+     """Determine if unicode string only contains ASCII characters.

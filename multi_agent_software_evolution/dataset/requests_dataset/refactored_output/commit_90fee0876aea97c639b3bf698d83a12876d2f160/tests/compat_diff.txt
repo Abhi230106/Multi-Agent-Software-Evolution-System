@@ -1,0 +1,10 @@
+--- before.py
++++ after.py
+@@ -10,7 +10,6 @@
+ except ImportError:
+     cStringIO = None
+ 
+-
+ def u(s):
+     warnings.warn(
+         (

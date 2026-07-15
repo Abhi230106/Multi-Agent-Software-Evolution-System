@@ -1,0 +1,95 @@
+--- before.py
++++ after.py
+@@ -18,7 +18,6 @@
+     import threading
+ except ImportError:
+     import dummy_threading as threading
+-
+ 
+ class MockRequest:
+     """Wraps a `requests.Request` to mimic a `urllib2.Request`.
+@@ -99,7 +98,6 @@
+     def host(self):
+         return self.get_host()
+ 
+-
+ class MockResponse:
+     """Wraps a `httplib.HTTPMessage` to mimic a `urllib.addinfourl`.
+ 
+@@ -119,7 +117,6 @@
+ 
+     def getheaders(self, name):
+         self._headers.getheaders(name)
+-
+ 
+ def extract_cookies_to_jar(jar, request, response):
+     """Extract the cookies from the response into a CookieJar.
+@@ -136,7 +133,6 @@
+     res = MockResponse(response._original_response.msg)
+     jar.extract_cookies(res, req)
+ 
+-
+ def get_cookie_header(jar, request):
+     """
+     Produce an appropriate Cookie header string to be sent with `request`, or None.
+@@ -146,7 +142,6 @@
+     r = MockRequest(request)
+     jar.add_cookie_header(r)
+     return r.get_new_headers().get("Cookie")
+-
+ 
+ def remove_cookie_by_name(cookiejar, name, domain=None, path=None):
+     """Unsets a cookie by name, by default over all domains and paths.
+@@ -166,12 +161,10 @@
+     for domain, path, name in clearables:
+         cookiejar.clear(domain, path, name)
+ 
+-
+ class CookieConflictError(RuntimeError):
+     """There are two cookies that meet the criteria specified in the cookie jar.
+     Use .get and .set and include domain and path args in order to be more specific.
+     """
+-
+ 
+ class RequestsCookieJar(cookielib.CookieJar, MutableMapping):
+     """Compatibility class; is a http.cookiejar.CookieJar, but exposes a dict
+@@ -436,7 +429,6 @@
+         """Return the CookiePolicy instance used."""
+         return self._policy
+ 
+-
+ def _copy_cookie_jar(jar):
+     if jar is None:
+         return None
+@@ -450,7 +442,6 @@
+     for cookie in jar:
+         new_jar.set_cookie(copy.copy(cookie))
+     return new_jar
+-
+ 
+ def create_cookie(name, value, **kwargs):
+     """Make a cookie from underspecified parameters.
+@@ -487,7 +478,6 @@
+     result["path_specified"] = bool(result["path"])
+ 
+     return cookielib.Cookie(**result)
+-
+ 
+ def morsel_to_cookie(morsel):
+     """Convert a Morsel object into a Cookie containing the one k/v pair."""
+@@ -517,7 +507,6 @@
+         version=morsel["version"] or 0,
+     )
+ 
+-
+ def cookiejar_from_dict(cookie_dict, cookiejar=None, overwrite=True):
+     """Returns a CookieJar from a key/value dictionary.
+ 
+@@ -537,7 +526,6 @@
+                 cookiejar.set_cookie(create_cookie(name, cookie_dict[name]))
+ 
+     return cookiejar
+-
+ 
+ def merge_cookies(cookiejar, cookies):
+     """Add cookies to cookiejar and returns a merged CookieJar.

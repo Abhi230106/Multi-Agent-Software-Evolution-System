@@ -1,0 +1,10 @@
+--- before.py
++++ after.py
+@@ -25,7 +25,6 @@
+         )
+     )
+     sys.exit(1)
+-
+ 
+ # 'setup.py publish' shortcut.
+ if sys.argv[-1] == "publish":

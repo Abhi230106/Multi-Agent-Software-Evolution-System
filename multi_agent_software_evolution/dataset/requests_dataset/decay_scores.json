@@ -1,0 +1,20 @@
+[
+  {
+    "commit": "commit_01353d3b4afe3afa838f8f5c08e5f30a5b50cb05",
+    "decay_score": 9,
+    "health_status": "high_decay",
+    "human_summary": "This commit has a decay score of 9. The software health is classified as high_decay."
+  },
+  {
+    "commit": "commit_4e383642a9ebb82a67eaeed199d0fbbb31991e3c",
+    "decay_score": 9,
+    "health_status": "high_decay",
+    "human_summary": "This commit has a decay score of 9. The software health is classified as high_decay."
+  },
+  {
+    "commit": "commit_f8bec2f7ca9d7c03981a12ff8866a9b3923f1699",
+    "decay_score": 11,
+    "health_status": "high_decay",
+    "human_summary": "This commit has a decay score of 11. The software health is classified as high_decay."
+  }
+]

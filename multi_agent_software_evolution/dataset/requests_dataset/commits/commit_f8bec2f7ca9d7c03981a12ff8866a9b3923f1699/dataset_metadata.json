@@ -1,0 +1,9 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "f8bec2f7ca9d7c03981a12ff8866a9b3923f1699",
+  "selected_core_files": [
+    "src/requests/_internal_utils.py",
+    "src/requests/adapters.py",
+    "src/requests/auth.py"
+  ]
+}

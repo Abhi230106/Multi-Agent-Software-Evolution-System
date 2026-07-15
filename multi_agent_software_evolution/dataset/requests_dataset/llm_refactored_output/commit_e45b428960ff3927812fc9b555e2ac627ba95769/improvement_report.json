@@ -1,0 +1,33 @@
+{
+  "commit": "commit_e45b428960ff3927812fc9b555e2ac627ba95769",
+  "files_evaluated": 2,
+  "improved": 2,
+  "unchanged": 0,
+  "needs_review": 0,
+  "failed": 0,
+  "safe_files": 2,
+  "risky_files": 0,
+  "failed_files": 0,
+  "total_before_lines": 174,
+  "total_after_lines": 123,
+  "overall_line_reduction_percent": 29.31,
+  "results": [
+    {
+      "file": "status_codes_llm.py",
+      "before_lines": 126,
+      "after_lines": 95,
+      "line_reduction_percent": 24.6,
+      "validation_status": "safe",
+      "quality_assessment": "improved"
+    },
+    {
+      "file": "_internal_utils_llm.py",
+      "before_lines": 48,
+      "after_lines": 28,
+      "line_reduction_percent": 41.67,
+      "validation_status": "safe",
+      "quality_assessment": "improved"
+    }
+  ],
+  "summary_for_humans": "Evaluated 2 file(s). 2 improved, 0 unchanged, 0 need review, 0 failed."
+}

@@ -1,0 +1,122 @@
+--- before.py
++++ after.py
+@@ -7,7 +7,6 @@
+ from requests.compat import JSONDecodeError
+ 
+ from .utils import override_environ
+-
+ 
+ def echo_response_handler(sock):
+     """Simple handler that will take request and echo it back to requester."""
+@@ -20,7 +19,6 @@
+     ) % (len(request_content), request_content)
+     sock.send(text_200)
+ 
+-
+ def test_chunked_upload():
+     """can safely send generators"""
+     close_server = threading.Event()
+@@ -34,7 +32,6 @@
+ 
+     assert r.status_code == 200
+     assert r.request.headers["Transfer-Encoding"] == "chunked"
+-
+ 
+ def test_chunked_encoding_error():
+     """get a ChunkedEncodingError if the server returns a bad response"""
+@@ -59,7 +56,6 @@
+             requests.get(url)
+         close_server.set()  # release server block
+ 
+-
+ def test_chunked_upload_uses_only_specified_host_header():
+     """Ensure we use only the specified Host header for chunked requests."""
+     close_server = threading.Event()
+@@ -76,7 +72,6 @@
+     expected_header = b"Host: %s\r\n" % custom_host.encode("utf-8")
+     assert expected_header in r.content
+     assert r.content.count(b"Host: ") == 1
+-
+ 
+ def test_chunked_upload_doesnt_skip_host_header():
+     """Ensure we don't omit all Host headers with chunked requests."""
+@@ -94,7 +89,6 @@
+     expected_header = b"Host: %s\r\n" % expected_host.encode("utf-8")
+     assert expected_header in r.content
+     assert r.content.count(b"Host: ") == 1
+-
+ 
+ def test_conflicting_content_lengths():
+     """Ensure we correctly throw an InvalidHeader error if multiple
+@@ -122,7 +116,6 @@
+         with pytest.raises(requests.exceptions.InvalidHeader):
+             requests.get(url)
+         close_server.set()
+-
+ 
+ def test_digestauth_401_count_reset_on_redirect():
+     """Ensure we correctly reset num_401_calls after a successful digest auth,
+@@ -188,7 +181,6 @@
+         assert r.history[0].status_code == 302
+         close_server.set()
+ 
+-
+ def test_digestauth_401_only_sent_once():
+     """Ensure we correctly respond to a 401 challenge once, and then
+     stop responding if challenged again.
+@@ -234,7 +226,6 @@
+         assert r.history[0].status_code == 401
+         close_server.set()
+ 
+-
+ def test_digestauth_only_on_4xx():
+     """Ensure we only send digestauth on 4xx challenges.
+ 
+@@ -271,7 +262,6 @@
+         assert len(r.history) == 0
+         close_server.set()
+ 
+-
+ _schemes_by_var_prefix = [
+     ('http', ['http']),
+     ('https', ['https']),
+@@ -284,7 +274,6 @@
+         _proxy_combos.append((f"{prefix}_proxy", scheme))
+ 
+ _proxy_combos += [(var.upper(), scheme) for var, scheme in _proxy_combos]
+-
+ 
+ @pytest.mark.parametrize("var,scheme", _proxy_combos)
+ def test_use_proxy_from_environment(httpbin, var, scheme):
+@@ -304,7 +293,6 @@
+         # it had actual content (not checking for SOCKS protocol for now)
+         assert len(fake_proxy.handler_results[0]) > 0
+ 
+-
+ def test_redirect_rfc1808_to_non_ascii_location():
+     path = 'š'
+     expected_path = b'%C5%A1'
+@@ -338,7 +326,6 @@
+ 
+         close_server.set()
+ 
+-
+ def test_fragment_not_sent_with_request():
+     """Verify that the fragment portion of a URI isn't sent to the server."""
+     close_server = threading.Event()
+@@ -359,7 +346,6 @@
+             assert frag not in body
+ 
+         close_server.set()
+-
+ 
+ def test_fragment_update_on_redirect():
+     """Verify we only append previous fragment if one doesn't exist on new
+@@ -402,7 +388,6 @@
+         assert r.url == f'http://{host}:{port}/final-url/#relevant-section'
+ 
+         close_server.set()
+-
+ 
+ def test_json_decode_compatibility_for_alt_utf_encodings():
+ 

@@ -1,0 +1,9 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+  "selected_core_files": [
+    "src/requests/_internal_utils.py",
+    "src/requests/adapters.py",
+    "src/requests/api.py"
+  ]
+}

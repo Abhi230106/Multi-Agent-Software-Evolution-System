@@ -1,0 +1,9 @@
+--- before.py
++++ after.py
+@@ -1,6 +1,5 @@
+ import contextlib
+ import os
+-
+ 
+ @contextlib.contextmanager
+ def override_environ(**kwargs):

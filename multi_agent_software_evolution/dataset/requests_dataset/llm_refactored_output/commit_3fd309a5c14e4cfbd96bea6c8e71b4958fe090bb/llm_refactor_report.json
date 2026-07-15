@@ -1,0 +1,14 @@
+{
+  "strategy_used": "ast_only",
+  "files_processed": 1,
+  "runtime_seconds": 22.28,
+  "results": [
+    {
+      "source_file": "dataset\\requests_dataset\\refactored_output\\commit_3fd309a5c14e4cfbd96bea6c8e71b4958fe090bb\\src\\requests\\_internal_utils_after.py",
+      "llm_output": "dataset\\requests_dataset\\llm_refactored_output\\commit_3fd309a5c14e4cfbd96bea6c8e71b4958fe090bb\\_internal_utils_llm.py",
+      "strategy": "ast_only",
+      "line_count": 48
+    }
+  ],
+  "summary_for_humans": "Processed 1 file(s) in 22.28 sec using ast_only strategy."
+}

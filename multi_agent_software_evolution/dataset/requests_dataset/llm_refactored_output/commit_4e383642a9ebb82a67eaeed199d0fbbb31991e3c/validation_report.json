@@ -1,0 +1,17 @@
+{
+  "commit": "commit_4e383642a9ebb82a67eaeed199d0fbbb31991e3c",
+  "files_checked": 1,
+  "safe_files": 0,
+  "risky_files": 0,
+  "failed_files": 1,
+  "results": [
+    {
+      "file": "dataset\\requests_dataset\\llm_refactored_output\\commit_4e383642a9ebb82a67eaeed199d0fbbb31991e3c\\compat_llm.py",
+      "status": "failed",
+      "syntax_valid": false,
+      "syntax_error": "invalid syntax (<unknown>, line 51)",
+      "issues": []
+    }
+  ],
+  "summary_for_humans": "Validation completed for commit_4e383642a9ebb82a67eaeed199d0fbbb31991e3c. 0 safe file(s), 0 risky file(s), 1 failed file(s)."
+}

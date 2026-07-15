@@ -1,0 +1,7 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "b1d73ddb509a3a2d3e10744e85f9cdebdbde90f0",
+  "selected_core_files": [
+    "src/requests/adapters.py"
+  ]
+}

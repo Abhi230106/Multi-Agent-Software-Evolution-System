@@ -1,0 +1,18 @@
+--- before.py
++++ after.py
+@@ -14,7 +14,6 @@
+ # Character Detection
+ # -------------------
+ 
+-
+ def _resolve_char_detection():
+     """Find supported character detection libraries."""
+     chardet = None
+@@ -25,7 +24,6 @@
+             except ImportError:
+                 pass
+     return chardet
+-
+ 
+ chardet = _resolve_char_detection()
+ 

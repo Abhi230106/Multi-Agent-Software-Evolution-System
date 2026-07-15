@@ -1,0 +1,17 @@
+{
+  "commit": "commit_90fee0876aea97c639b3bf698d83a12876d2f160",
+  "files_checked": 1,
+  "safe_files": 1,
+  "risky_files": 0,
+  "failed_files": 0,
+  "results": [
+    {
+      "file": "dataset\\requests_dataset\\llm_refactored_output\\commit_90fee0876aea97c639b3bf698d83a12876d2f160\\_internal_utils_llm.py",
+      "status": "safe",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "issues": []
+    }
+  ],
+  "summary_for_humans": "Validation completed for commit_90fee0876aea97c639b3bf698d83a12876d2f160. 1 safe file(s), 0 risky file(s), 0 failed file(s)."
+}

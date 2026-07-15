@@ -1,0 +1,14 @@
+{
+  "strategy_used": "hybrid",
+  "files_processed": 1,
+  "runtime_seconds": 12.64,
+  "results": [
+    {
+      "source_file": "dataset\\requests_dataset\\refactored_output\\commit_demo2\\sample_after.py",
+      "llm_output": "dataset\\requests_dataset\\llm_refactored_output\\commit_demo2\\sample_llm.py",
+      "strategy": "hybrid",
+      "line_count": 33
+    }
+  ],
+  "summary_for_humans": "Processed 1 file(s) in 12.64 sec using hybrid strategy."
+}

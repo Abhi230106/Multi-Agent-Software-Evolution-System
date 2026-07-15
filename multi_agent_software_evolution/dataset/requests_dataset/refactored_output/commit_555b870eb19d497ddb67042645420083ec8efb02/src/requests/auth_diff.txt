@@ -1,0 +1,39 @@
+--- before.py
++++ after.py
+@@ -20,7 +20,6 @@
+ 
+ CONTENT_TYPE_FORM_URLENCODED = "application/x-www-form-urlencoded"
+ CONTENT_TYPE_MULTI_PART = "multipart/form-data"
+-
+ 
+ def _basic_auth_str(username, password):
+     """Returns a Basic Auth string."""
+@@ -65,13 +64,11 @@
+ 
+     return authstr
+ 
+-
+ class AuthBase:
+     """Base class that all auth implementations derive from"""
+ 
+     def __call__(self, r):
+         raise NotImplementedError("Auth hooks must be callable.")
+-
+ 
+ class HTTPBasicAuth(AuthBase):
+     """Attaches HTTP Basic Authentication to the given Request object."""
+@@ -95,14 +92,12 @@
+         r.headers["Authorization"] = _basic_auth_str(self.username, self.password)
+         return r
+ 
+-
+ class HTTPProxyAuth(HTTPBasicAuth):
+     """Attaches HTTP Proxy Authentication to a given Request object."""
+ 
+     def __call__(self, r):
+         r.headers["Proxy-Authorization"] = _basic_auth_str(self.username, self.password)
+         return r
+-
+ 
+ class HTTPDigestAuth(AuthBase):
+     """Attaches HTTP Digest Authentication to the given Request object."""

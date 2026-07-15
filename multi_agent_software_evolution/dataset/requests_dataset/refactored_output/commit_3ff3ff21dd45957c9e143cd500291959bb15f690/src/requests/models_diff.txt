@@ -1,0 +1,42 @@
+--- before.py
++++ after.py
+@@ -80,7 +80,6 @@
+ CONTENT_CHUNK_SIZE = 10 * 1024
+ ITER_CHUNK_SIZE = 512
+ 
+-
+ class RequestEncodingMixin:
+     @property
+     def path_url(self):
+@@ -202,7 +201,6 @@
+ 
+         return body, content_type
+ 
+-
+ class RequestHooksMixin:
+     def register_hook(self, event, hook):
+         """Properly register a hook."""
+@@ -225,7 +223,6 @@
+             return True
+         except ValueError:
+             return False
+-
+ 
+ class Request(RequestHooksMixin):
+     """A user-created :class:`Request <Request>` object.
+@@ -309,7 +306,6 @@
+         )
+         return p
+ 
+-
+ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+     """The fully mutable :class:`PreparedRequest <PreparedRequest>` object,
+     containing the exact bytes that will be sent to the server.
+@@ -635,7 +631,6 @@
+         hooks = hooks or []
+         for event in hooks:
+             self.register_hook(event, hooks[event])
+-
+ 
+ class Response:
+     """The :class:`Response <Response>` object, which contains a

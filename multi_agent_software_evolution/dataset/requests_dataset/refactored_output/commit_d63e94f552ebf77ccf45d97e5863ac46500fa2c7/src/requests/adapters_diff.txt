@@ -1,0 +1,23 @@
+--- before.py
++++ after.py
+@@ -60,12 +60,10 @@
+     def SOCKSProxyManager(*args, **kwargs):
+         raise InvalidSchema("Missing dependencies for SOCKS support.")
+ 
+-
+ DEFAULT_POOLBLOCK = False
+ DEFAULT_POOLSIZE = 10
+ DEFAULT_RETRIES = 0
+ DEFAULT_POOL_TIMEOUT = None
+-
+ 
+ class BaseAdapter:
+     """The Base Transport Adapter"""
+@@ -95,7 +93,6 @@
+     def close(self):
+         """Cleans up adapter specific items."""
+         raise NotImplementedError
+-
+ 
+ class HTTPAdapter(BaseAdapter):
+     """The built-in HTTP Adapter for urllib3.

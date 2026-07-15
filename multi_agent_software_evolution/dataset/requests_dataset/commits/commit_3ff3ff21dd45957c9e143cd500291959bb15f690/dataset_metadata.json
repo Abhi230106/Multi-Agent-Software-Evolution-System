@@ -1,0 +1,7 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "3ff3ff21dd45957c9e143cd500291959bb15f690",
+  "selected_core_files": [
+    "src/requests/exceptions.py"
+  ]
+}

@@ -1,0 +1,177 @@
+--- before.py
++++ after.py
+@@ -78,7 +78,6 @@
+ except AttributeError:
+     HAS_PYOPENSSL = False
+ 
+-
+ class TestRequests:
+     digest_auth_algo = ("MD5", "SHA-256", "SHA-512")
+ 
+@@ -962,9 +961,9 @@
+             requests.get(httpbin_secure(), verify=INVALID_PATH)
+         assert str(
+             e.value
+-        ) == "Could not find a suitable TLS CA certificate bundle, invalid path: {}".format(
++        ) == f"Could not find a suitable TLS CA certificate bundle, invalid path: {
+             INVALID_PATH
+-        )
++        }"
+ 
+     def test_invalid_ssl_certificate_files(self, httpbin_secure):
+         INVALID_PATH = "/garbage"
+@@ -972,9 +971,9 @@
+             requests.get(httpbin_secure(), cert=INVALID_PATH)
+         assert str(
+             e.value
+-        ) == "Could not find the TLS certificate file, invalid path: {}".format(
++        ) == f"Could not find the TLS certificate file, invalid path: {
+             INVALID_PATH
+-        )
++        }"
+ 
+         with pytest.raises(IOError) as e:
+             requests.get(httpbin_secure(), cert=(".", INVALID_PATH))
+@@ -1734,11 +1733,11 @@
+         assert r.json()["args"] == {"foo": "bar", "FOO": "bar"}
+ 
+     def test_long_authinfo_in_url(self):
+-        url = "http://{}:{}@{}:9000/path?query#frag".format(
++        url = f"http://{}:{}@{
+             "E8A3BE87-9E3F-4620-8858-95478E385B5B",
+             "EA770032-DA4D-4D84-8CE9-29C6D910BF1E",
+             "exactly-------------sixty-----------three------------characters",
+-        )
++        }:9000/path?query#frag"
+         r = requests.Request("GET", url).prepare()
+         assert r.url == url
+ 
+@@ -2273,7 +2272,6 @@
+         assert not r.history[1].is_redirect
+         assert r.url == urls_test[2]
+ 
+-
+ class TestCaseInsensitiveDict:
+     @pytest.mark.parametrize(
+         "cid",
+@@ -2424,7 +2422,6 @@
+         cid["changed"] = True
+         assert cid != cid_copy
+ 
+-
+ class TestMorselToCookieExpires:
+     """Tests for morsel_to_cookie when morsel contains expires."""
+ 
+@@ -2458,7 +2455,6 @@
+         cookie = morsel_to_cookie(morsel)
+         assert cookie.expires is None
+ 
+-
+ class TestMorselToCookieMaxAge:
+ 
+     """Tests for morsel_to_cookie when morsel contains max-age."""
+@@ -2478,7 +2474,6 @@
+         morsel["max-age"] = "woops"
+         with pytest.raises(TypeError):
+             morsel_to_cookie(morsel)
+-
+ 
+ class TestTimeout:
+     def test_stream_timeout(self, httpbin):
+@@ -2548,9 +2543,7 @@
+         r = requests.request(b"GET", httpbin("get"))
+         assert r.ok
+ 
+-
+ SendCall = collections.namedtuple("SendCall", ("args", "kwargs"))
+-
+ 
+ class RedirectSession(SessionRedirectMixin):
+     def __init__(self, order_of_redirects):
+@@ -2583,14 +2576,12 @@
+         setattr(string, "release_conn", lambda *args: args)
+         return string
+ 
+-
+ def test_json_encodes_as_bytes():
+     # urllib3 expects bodies as bytes-like objects
+     body = {"key": "value"}
+     p = PreparedRequest()
+     p.prepare(method="GET", url="https://www.example.com/", json=body)
+     assert isinstance(p.body, bytes)
+-
+ 
+ def test_requests_are_updated_each_time(httpbin):
+     session = RedirectSession([303, 307])
+@@ -2612,7 +2603,6 @@
+         send_call = SendCall((response.request,), default_keyword_args)
+         assert session.calls[-1] == send_call
+ 
+-
+ @pytest.mark.parametrize(
+     "var,url,proxy",
+     [
+@@ -2633,7 +2623,6 @@
+         proxies = session.rebuild_proxies(prep, {})
+         assert scheme in proxies
+         assert proxies[scheme] == proxy
+-
+ 
+ @pytest.mark.parametrize(
+     "data",
+@@ -2652,7 +2641,6 @@
+         method="GET", url="http://www.example.com", data=data, hooks=default_hooks()
+     )
+     assert p.body == urlencode(data)
+-
+ 
+ @pytest.mark.parametrize(
+     "kwargs",
+@@ -2682,7 +2670,6 @@
+     for attr in ("method", "url", "headers", "_cookies", "body", "hooks"):
+         assert getattr(p, attr) == getattr(copy, attr)
+ 
+-
+ def test_urllib3_retries(httpbin):
+     from urllib3.util import Retry
+ 
+@@ -2691,7 +2678,6 @@
+ 
+     with pytest.raises(RetryError):
+         s.get(httpbin("status/500"))
+-
+ 
+ def test_urllib3_pool_connection_closed(httpbin):
+     s = requests.Session()
+@@ -2701,7 +2687,6 @@
+         s.get(httpbin("status/200"))
+     except ConnectionError as e:
+         assert "Pool is closed." in str(e)
+-
+ 
+ class TestPreparingURLs:
+     @pytest.mark.parametrize(
+@@ -3006,7 +2991,6 @@
+ 
+         assert client_cert is not None
+ 
+-
+ def test_content_length_for_bytes_data(httpbin):
+     data = "This is a string containing multi-byte UTF-8 ☃️"
+     encoded_data = data.encode("utf-8")
+@@ -3015,7 +2999,6 @@
+     p = req.prepare()
+ 
+     assert p.headers["Content-Length"] == length
+-
+ 
+ @pytest.mark.skipif(
+     is_urllib3_1,
+@@ -3029,7 +3012,6 @@
+ 
+     assert p.headers["Content-Length"] == length
+ 
+-
+ def test_json_decode_errors_are_serializable_deserializable():
+     json_decode_error = requests.exceptions.JSONDecodeError(
+         "Extra data",

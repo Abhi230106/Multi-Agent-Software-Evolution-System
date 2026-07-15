@@ -1,0 +1,17 @@
+{
+  "commit": "commit_9a40d1277807f0a4f26c9a37eea8ec90faa8aadc",
+  "files_checked": 1,
+  "safe_files": 0,
+  "risky_files": 0,
+  "failed_files": 1,
+  "results": [
+    {
+      "file": "dataset\\requests_dataset\\llm_refactored_output\\commit_9a40d1277807f0a4f26c9a37eea8ec90faa8aadc\\_internal_utils_llm.py",
+      "status": "failed",
+      "syntax_valid": false,
+      "syntax_error": "':' expected after dictionary key (<unknown>, line 9)",
+      "issues": []
+    }
+  ],
+  "summary_for_humans": "Validation completed for commit_9a40d1277807f0a4f26c9a37eea8ec90faa8aadc. 0 safe file(s), 0 risky file(s), 1 failed file(s)."
+}

@@ -1,0 +1,12 @@
+{
+  "commits_analyzed": 34,
+  "files_processed": 37,
+  "safe_rewrites": 35,
+  "risky_rewrites": 0,
+  "failed_rewrites": 2,
+  "validation_success_rate": "94.59%",
+  "failure_rate": "5.41%",
+  "syntax_preservation_rate": "94.59%",
+  "improvement_rate": "94.59%",
+  "average_runtime_per_commit": "123.59 sec"
+}

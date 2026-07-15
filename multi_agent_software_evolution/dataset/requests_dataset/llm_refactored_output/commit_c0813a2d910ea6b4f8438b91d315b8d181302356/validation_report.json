@@ -1,0 +1,17 @@
+{
+  "commit": "commit_c0813a2d910ea6b4f8438b91d315b8d181302356",
+  "files_checked": 1,
+  "safe_files": 1,
+  "risky_files": 0,
+  "failed_files": 0,
+  "results": [
+    {
+      "file": "dataset\\requests_dataset\\llm_refactored_output\\commit_c0813a2d910ea6b4f8438b91d315b8d181302356\\_internal_utils_llm.py",
+      "status": "safe",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "issues": []
+    }
+  ],
+  "summary_for_humans": "Validation completed for commit_c0813a2d910ea6b4f8438b91d315b8d181302356. 1 safe file(s), 0 risky file(s), 0 failed file(s)."
+}

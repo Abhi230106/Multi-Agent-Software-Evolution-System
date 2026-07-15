@@ -1,0 +1,18 @@
+--- before.py
++++ after.py
+@@ -1,7 +1,6 @@
+ import select
+ import socket
+ import threading
+-
+ 
+ def consume_socket_content(sock, timeout=0.5):
+     chunks = 65536
+@@ -19,7 +18,6 @@
+         content += new_content
+ 
+     return content
+-
+ 
+ class Server(threading.Thread):
+     """Dummy server using for unit testing"""

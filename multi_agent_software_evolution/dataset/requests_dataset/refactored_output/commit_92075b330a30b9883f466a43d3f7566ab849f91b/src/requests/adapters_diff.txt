@@ -1,0 +1,37 @@
+--- before.py
++++ after.py
+@@ -63,10 +63,8 @@
+     def SOCKSProxyManager(*args, **kwargs):
+         raise InvalidSchema("Missing dependencies for SOCKS support.")
+ 
+-
+ if typing.TYPE_CHECKING:
+     from .models import PreparedRequest
+-
+ 
+ DEFAULT_POOLBLOCK = False
+ DEFAULT_POOLSIZE = 10
+@@ -77,7 +75,6 @@
+ _preloaded_ssl_context.load_verify_locations(
+     extract_zipped_paths(DEFAULT_CA_BUNDLE_PATH)
+ )
+-
+ 
+ def _urllib3_request_context(
+     request: "PreparedRequest",
+@@ -115,7 +112,6 @@
+     }
+     return host_params, pool_kwargs
+ 
+-
+ class BaseAdapter:
+     """The Base Transport Adapter"""
+ 
+@@ -144,7 +140,6 @@
+     def close(self):
+         """Cleans up adapter specific items."""
+         raise NotImplementedError
+-
+ 
+ class HTTPAdapter(BaseAdapter):
+     """The built-in HTTP Adapter for urllib3.

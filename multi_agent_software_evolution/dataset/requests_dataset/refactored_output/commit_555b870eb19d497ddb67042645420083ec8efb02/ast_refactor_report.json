@@ -1,0 +1,261 @@
+{
+  "raw_metrics": {
+    "total_python_files": 36,
+    "changed_files": 35
+  },
+  "refactor_results": [
+    {
+      "file": "setup.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\setup_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\setup_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\setup_diff.txt"
+    },
+    {
+      "file": "docs\\conf.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\docs\\conf_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\docs\\conf_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\docs\\conf_diff.txt"
+    },
+    {
+      "file": "tests\\compat.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\compat_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\compat_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\compat_diff.txt"
+    },
+    {
+      "file": "tests\\conftest.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\conftest_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\conftest_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\conftest_diff.txt"
+    },
+    {
+      "file": "tests\\test_adapters.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_adapters_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_adapters_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_adapters_diff.txt"
+    },
+    {
+      "file": "tests\\test_help.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_help_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_help_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_help_diff.txt"
+    },
+    {
+      "file": "tests\\test_hooks.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_hooks_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_hooks_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_hooks_diff.txt"
+    },
+    {
+      "file": "tests\\test_lowlevel.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_lowlevel_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_lowlevel_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_lowlevel_diff.txt"
+    },
+    {
+      "file": "tests\\test_packages.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_packages_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_packages_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_packages_diff.txt"
+    },
+    {
+      "file": "tests\\test_requests.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_requests_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_requests_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_requests_diff.txt"
+    },
+    {
+      "file": "tests\\test_structures.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_structures_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_structures_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_structures_diff.txt"
+    },
+    {
+      "file": "tests\\test_testserver.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_testserver_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_testserver_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_testserver_diff.txt"
+    },
+    {
+      "file": "tests\\test_utils.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_utils_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_utils_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\test_utils_diff.txt"
+    },
+    {
+      "file": "tests\\utils.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\utils_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\utils_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\utils_diff.txt"
+    },
+    {
+      "file": "tests\\__init__.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\__init___before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\__init___after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\__init___diff.txt"
+    },
+    {
+      "file": "docs\\_themes\\flask_theme_support.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\docs\\_themes\\flask_theme_support_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\docs\\_themes\\flask_theme_support_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\docs\\_themes\\flask_theme_support_diff.txt"
+    },
+    {
+      "file": "src\\requests\\adapters.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\adapters_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\adapters_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\adapters_diff.txt"
+    },
+    {
+      "file": "src\\requests\\api.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\api_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\api_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\api_diff.txt"
+    },
+    {
+      "file": "src\\requests\\auth.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\auth_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\auth_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\auth_diff.txt"
+    },
+    {
+      "file": "src\\requests\\certs.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\certs_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\certs_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\certs_diff.txt"
+    },
+    {
+      "file": "src\\requests\\compat.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\compat_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\compat_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\compat_diff.txt"
+    },
+    {
+      "file": "src\\requests\\cookies.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\cookies_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\cookies_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\cookies_diff.txt"
+    },
+    {
+      "file": "src\\requests\\exceptions.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\exceptions_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\exceptions_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\exceptions_diff.txt"
+    },
+    {
+      "file": "src\\requests\\help.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\help_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\help_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\help_diff.txt"
+    },
+    {
+      "file": "src\\requests\\hooks.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\hooks_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\hooks_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\hooks_diff.txt"
+    },
+    {
+      "file": "src\\requests\\models.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\models_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\models_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\models_diff.txt"
+    },
+    {
+      "file": "src\\requests\\packages.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\packages_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\packages_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\packages_diff.txt"
+    },
+    {
+      "file": "src\\requests\\sessions.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\sessions_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\sessions_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\sessions_diff.txt"
+    },
+    {
+      "file": "src\\requests\\status_codes.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\status_codes_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\status_codes_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\status_codes_diff.txt"
+    },
+    {
+      "file": "src\\requests\\structures.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\structures_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\structures_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\structures_diff.txt"
+    },
+    {
+      "file": "src\\requests\\utils.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\utils_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\utils_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\utils_diff.txt"
+    },
+    {
+      "file": "src\\requests\\_internal_utils.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\_internal_utils_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\_internal_utils_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\_internal_utils_diff.txt"
+    },
+    {
+      "file": "src\\requests\\__init__.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\__init___before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\__init___after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\__init___diff.txt"
+    },
+    {
+      "file": "src\\requests\\__version__.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\__version___before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\__version___after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\src\\requests\\__version___diff.txt"
+    },
+    {
+      "file": "tests\\testserver\\server.py",
+      "changed": true,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\testserver\\server_before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\testserver\\server_after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\testserver\\server_diff.txt"
+    },
+    {
+      "file": "tests\\testserver\\__init__.py",
+      "changed": false,
+      "before_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\testserver\\__init___before.py",
+      "after_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\testserver\\__init___after.py",
+      "diff_file": "dataset\\requests_dataset\\refactored_output\\commit_555b870eb19d497ddb67042645420083ec8efb02\\tests\\testserver\\__init___diff.txt"
+    }
+  ],
+  "summary_for_humans": "The AST Refactor Engine processed 36 Python files. 35 file(s) received safe modernization transformations."
+}

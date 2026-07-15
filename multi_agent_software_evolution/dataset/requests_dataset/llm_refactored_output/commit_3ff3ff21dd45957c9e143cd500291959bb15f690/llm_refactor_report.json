@@ -1,0 +1,20 @@
+{
+  "strategy_used": "ast_only",
+  "files_processed": 2,
+  "runtime_seconds": 84.05,
+  "results": [
+    {
+      "source_file": "dataset\\requests_dataset\\refactored_output\\commit_3ff3ff21dd45957c9e143cd500291959bb15f690\\src\\requests\\exceptions_after.py",
+      "llm_output": "dataset\\requests_dataset\\llm_refactored_output\\commit_3ff3ff21dd45957c9e143cd500291959bb15f690\\exceptions_llm.py",
+      "strategy": "ast_only",
+      "line_count": 125
+    },
+    {
+      "source_file": "dataset\\requests_dataset\\refactored_output\\commit_3ff3ff21dd45957c9e143cd500291959bb15f690\\src\\requests\\_internal_utils_after.py",
+      "llm_output": "dataset\\requests_dataset\\llm_refactored_output\\commit_3ff3ff21dd45957c9e143cd500291959bb15f690\\_internal_utils_llm.py",
+      "strategy": "ast_only",
+      "line_count": 48
+    }
+  ],
+  "summary_for_humans": "Processed 2 file(s) in 84.05 sec using ast_only strategy."
+}

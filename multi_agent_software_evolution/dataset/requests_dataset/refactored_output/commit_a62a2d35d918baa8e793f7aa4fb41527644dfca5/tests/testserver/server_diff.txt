@@ -1,0 +1,26 @@
+--- before.py
++++ after.py
+@@ -2,7 +2,6 @@
+ import socket
+ import ssl
+ import threading
+-
+ 
+ def consume_socket_content(sock, timeout=0.5):
+     chunks = 65536
+@@ -20,7 +19,6 @@
+         content += new_content
+ 
+     return content
+-
+ 
+ class Server(threading.Thread):
+     """Dummy server using for unit testing"""
+@@ -134,7 +132,6 @@
+         self.join()
+         return False  # allow exceptions to propagate
+ 
+-
+ class TLSServer(Server):
+     def __init__(
+         self,

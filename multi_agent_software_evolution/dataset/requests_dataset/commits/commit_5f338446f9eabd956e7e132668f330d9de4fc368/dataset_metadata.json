@@ -1,0 +1,7 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "5f338446f9eabd956e7e132668f330d9de4fc368",
+  "selected_core_files": [
+    "src/requests/sessions.py"
+  ]
+}

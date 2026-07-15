@@ -1,0 +1,45 @@
+{
+  "name": "software-evolution-plugin",
+
+  "displayName": "Software Evolution Plugin",
+
+  "description": "Autonomous Software Evolution Framework",
+
+  "version": "0.0.1",
+
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+
+  "categories": [
+    "Other"
+  ],
+
+  "activationEvents": [
+    "onCommand:software-evolution.runAnalysis"
+  ],
+
+  "main": "./src/extension.js",
+
+  "contributes": {
+
+    "commands": [
+
+      {
+        "command": "software-evolution.runAnalysis",
+
+        "title": "Run Software Evolution Analysis"
+      }
+    ]
+  },
+
+  "scripts": {
+
+    "start": "node ./src/extension.js"
+  },
+
+  "devDependencies": {
+
+    "@types/vscode": "^1.85.0"
+  }
+}

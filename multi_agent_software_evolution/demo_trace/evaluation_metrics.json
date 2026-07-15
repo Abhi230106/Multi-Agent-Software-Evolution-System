@@ -1,0 +1,13 @@
+{
+  "commits_analyzed": 57,
+  "files_processed": 57,
+  "safe_rewrites": 57,
+  "risky_rewrites": 0,
+  "failed_rewrites": 0,
+  "validation_success_rate": "100.0%",
+  "failure_rate": "0.0%",
+  "syntax_preservation_rate": "100.0%",
+  "improvement_rate": "47.37%",
+  "average_runtime_per_commit": "21.13 sec",
+  "summary_for_humans": "Framework analyzed 57 commits and processed 57 files with 100.0% successful validation and average runtime of 21.13 sec."
+}

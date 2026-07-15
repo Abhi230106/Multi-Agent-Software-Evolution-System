@@ -1,0 +1,25 @@
+{
+  "commit": "commit_e18879932287c2bf4bcee4ddf6ccb8a69b6fc656",
+  "files_evaluated": 1,
+  "improved": 1,
+  "unchanged": 0,
+  "needs_review": 0,
+  "failed": 0,
+  "safe_files": 1,
+  "risky_files": 0,
+  "failed_files": 0,
+  "total_before_lines": 48,
+  "total_after_lines": 31,
+  "overall_line_reduction_percent": 35.42,
+  "results": [
+    {
+      "file": "_internal_utils_llm.py",
+      "before_lines": 48,
+      "after_lines": 31,
+      "line_reduction_percent": 35.42,
+      "validation_status": "safe",
+      "quality_assessment": "improved"
+    }
+  ],
+  "summary_for_humans": "Evaluated 1 file(s). 1 improved, 0 unchanged, 0 need review, 0 failed."
+}

@@ -1,0 +1,7 @@
+{
+  "source_repo": "psf/requests",
+  "commit": "b37878d3407995e41fd3c160fd04d5d0afda1130",
+  "selected_core_files": [
+    "src/requests/status_codes.py"
+  ]
+}

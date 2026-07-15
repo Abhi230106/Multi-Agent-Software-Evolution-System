@@ -1,0 +1,42 @@
+--- before.py
++++ after.py
+@@ -58,7 +58,6 @@
+ else:
+     preferred_clock = time.time
+ 
+-
+ def merge_setting(request_setting, session_setting, dict_class=OrderedDict):
+     """Determines appropriate setting for a given request, taking into account
+     the explicit setting on that request, and the setting in the session. If a
+@@ -88,7 +87,6 @@
+ 
+     return merged_setting
+ 
+-
+ def merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict):
+     """Properly merges both requests and session hooks.
+ 
+@@ -102,7 +100,6 @@
+         return session_hooks
+ 
+     return merge_setting(request_hooks, session_hooks, dict_class)
+-
+ 
+ class SessionRedirectMixin:
+     def get_redirect_target(self, resp):
+@@ -352,7 +349,6 @@
+             method = "GET"
+ 
+         prepared_request.method = method
+-
+ 
+ class Session(SessionRedirectMixin):
+     """A Requests session.
+@@ -816,7 +812,6 @@
+         for attr, value in state.items():
+             setattr(self, attr, value)
+ 
+-
+ def session():
+     """
+     Returns a :class:`Session` for context-management.

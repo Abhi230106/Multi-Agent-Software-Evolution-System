@@ -1,0 +1,338 @@
+--- before.py
++++ after.py
+@@ -69,7 +69,6 @@
+     re.split(r",\s*", make_headers(accept_encoding=True)["accept-encoding"])
+ )
+ 
+-
+ if sys.platform == "win32":
+     # provide a proxy_bypass version on Windows without DNS lookups
+ 
+@@ -120,7 +119,6 @@
+         else:
+             return proxy_bypass_registry(host)
+ 
+-
+ def dict_to_sequence(d):
+     """Returns an internal sequence dictionary update."""
+ 
+@@ -128,7 +126,6 @@
+         d = d.items()
+ 
+     return d
+-
+ 
+ def super_len(o):
+     total_length = None
+@@ -195,7 +192,6 @@
+ 
+     return max(0, total_length - current_position)
+ 
+-
+ def get_netrc_auth(url, raise_errors=False):
+     """Returns the Requests tuple auth for a given url from netrc."""
+ 
+@@ -252,13 +248,11 @@
+     except (ImportError, AttributeError):
+         pass
+ 
+-
+ def guess_filename(obj):
+     """Tries to guess the filename of the given object."""
+     name = getattr(obj, "name", None)
+     if name and isinstance(name, basestring) and name[0] != "<" and name[-1] != ">":
+         return os.path.basename(name)
+-
+ 
+ def extract_zipped_paths(path):
+     """Replace nonexistent paths that look like they refer to a member of a zip
+@@ -295,7 +289,6 @@
+         with atomic_open(extracted_path) as file_handler:
+             file_handler.write(zip_file.read(member))
+     return extracted_path
+-
+ 
+ @contextlib.contextmanager
+ def atomic_open(filename):
+@@ -309,7 +302,6 @@
+         os.remove(tmp_name)
+         raise
+ 
+-
+ def from_key_val_list(value):
+     """Take an object and test to see if it can be represented as a
+     dictionary. Unless it can not be represented as such, return an
+@@ -336,7 +328,6 @@
+ 
+     return OrderedDict(value)
+ 
+-
+ def to_key_val_list(value):
+     """Take an object and test to see if it can be represented as a
+     dictionary. If it can be, return a list of tuples, e.g.,
+@@ -365,7 +356,6 @@
+ 
+     return list(value)
+ 
+-
+ # From mitsuhiko/werkzeug (used with permission).
+ def parse_list_header(value):
+     """Parse lists as described by RFC 2068 Section 2.
+@@ -396,7 +386,6 @@
+             item = unquote_header_value(item[1:-1])
+         result.append(item)
+     return result
+-
+ 
+ # From mitsuhiko/werkzeug (used with permission).
+ def parse_dict_header(value):
+@@ -432,7 +421,6 @@
+         result[name] = value
+     return result
+ 
+-
+ # From mitsuhiko/werkzeug (used with permission).
+ def unquote_header_value(value, is_filename=False):
+     r"""Unquotes a header value.  (Reversal of :func:`quote_header_value`).
+@@ -458,7 +446,6 @@
+             return value.replace("\\\\", "\\").replace('\\"', '"')
+     return value
+ 
+-
+ def dict_from_cookiejar(cj):
+     """Returns a key/value dictionary from a CookieJar.
+ 
+@@ -468,7 +455,6 @@
+ 
+     cookie_dict = {cookie.name: cookie.value for cookie in cj}
+     return cookie_dict
+-
+ 
+ def add_dict_to_cookiejar(cj, cookie_dict):
+     """Returns a CookieJar from a key/value dictionary.
+@@ -479,7 +465,6 @@
+     """
+ 
+     return cookiejar_from_dict(cookie_dict, cj)
+-
+ 
+ def get_encodings_from_content(content):
+     """Returns encodings from given content string.
+@@ -504,7 +489,6 @@
+         + pragma_re.findall(content)
+         + xml_re.findall(content)
+     )
+-
+ 
+ def _parse_content_type_header(header):
+     """Returns content type and parameters from given header
+@@ -530,7 +514,6 @@
+             params_dict[key.lower()] = value
+     return content_type, params_dict
+ 
+-
+ def get_encoding_from_headers(headers):
+     """Returns encodings from given HTTP Header Dict.
+ 
+@@ -554,7 +537,6 @@
+     if "application/json" in content_type:
+         # Assume UTF-8 based on RFC 4627: https://www.ietf.org/rfc/rfc4627.txt since the charset was unset
+         return "utf-8"
+-
+ 
+ def stream_decode_response_unicode(iterator, r):
+     """Stream decodes an iterator."""
+@@ -572,7 +554,6 @@
+     if rv:
+         yield rv
+ 
+-
+ def iter_slices(string, slice_length):
+     """Iterate over slices of a string."""
+     pos = 0
+@@ -582,7 +563,6 @@
+         yield string[pos : pos + slice_length]
+         pos += slice_length
+ 
+-
+ def get_unicode_from_response(r):
+     """Returns the requested content back in unicode.
+ 
+@@ -621,12 +601,10 @@
+     except TypeError:
+         return r.content
+ 
+-
+ # The unreserved URI characters (RFC 3986)
+ UNRESERVED_SET = frozenset(
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" + "0123456789-._~"
+ )
+-
+ 
+ def unquote_unreserved(uri):
+     """Un-escape any percent-escape sequences in a URI that are unreserved
+@@ -650,7 +628,6 @@
+         else:
+             parts[i] = f"%{parts[i]}"
+     return "".join(parts)
+-
+ 
+ def requote_uri(uri):
+     """Re-quote the given URI.
+@@ -673,7 +650,6 @@
+         # properly quoted so they do not cause issues elsewhere.
+         return quote(uri, safe=safe_without_percent)
+ 
+-
+ def address_in_network(ip, net):
+     """This function allows you to check if an IP belongs to a network subnet
+ 
+@@ -688,7 +664,6 @@
+     network = struct.unpack("=L", socket.inet_aton(netaddr))[0] & netmask
+     return (ipaddr & netmask) == (network & netmask)
+ 
+-
+ def dotted_netmask(mask):
+     """Converts mask from /xx format to xxx.xxx.xxx.xxx
+ 
+@@ -698,7 +673,6 @@
+     """
+     bits = 0xFFFFFFFF ^ (1 << 32 - mask) - 1
+     return socket.inet_ntoa(struct.pack(">I", bits))
+-
+ 
+ def is_ipv4_address(string_ip):
+     """
+@@ -709,7 +683,6 @@
+     except OSError:
+         return False
+     return True
+-
+ 
+ def is_valid_cidr(string_network):
+     """
+@@ -733,7 +706,6 @@
+     else:
+         return False
+     return True
+-
+ 
+ @contextlib.contextmanager
+ def set_environ(env_name, value):
+@@ -756,7 +728,6 @@
+             else:
+                 os.environ[env_name] = old_value
+ 
+-
+ def should_bypass_proxies(url, no_proxy):
+     """
+     Returns whether we should bypass proxies or not.
+@@ -817,7 +788,6 @@
+ 
+     return False
+ 
+-
+ def get_environ_proxies(url, no_proxy=None):
+     """
+     Return a dict of environment proxies.
+@@ -828,7 +798,6 @@
+         return {}
+     else:
+         return getproxies()
+-
+ 
+ def select_proxy(url, proxies):
+     """Select a proxy for the url, if applicable.
+@@ -855,7 +824,6 @@
+ 
+     return proxy
+ 
+-
+ def resolve_proxies(request, proxies, trust_env=True):
+     """This method takes proxy information from a request and configuration
+     input to resolve a mapping of target proxies. This will consider settings
+@@ -882,7 +850,6 @@
+             new_proxies.setdefault(scheme, proxy)
+     return new_proxies
+ 
+-
+ def default_user_agent(name="python-requests"):
+     """
+     Return a string representing the default user agent.
+@@ -890,7 +857,6 @@
+     :rtype: str
+     """
+     return f"{name}/{__version__}"
+-
+ 
+ def default_headers():
+     """
+@@ -905,7 +871,6 @@
+         }
+     )
+ 
+-
+ def parse_header_links(value):
+     """Return a list of parsed link headers proxies.
+ 
+@@ -942,12 +907,10 @@
+ 
+     return links
+ 
+-
+ # Null bytes; no need to recreate these on each call to guess_json_utf
+ _null = "\x00".encode("ascii")  # encoding to ASCII for Python 3
+ _null2 = _null * 2
+ _null3 = _null * 3
+-
+ 
+ def guess_json_utf(data):
+     """
+@@ -980,7 +943,6 @@
+         # Did not detect a valid UTF-32 ascii-range character
+     return None
+ 
+-
+ def prepend_scheme_if_needed(url, new_scheme):
+     """Given a URL that may or may not have a scheme, prepend the given scheme.
+     Does not replace a present scheme with the one provided as an argument.
+@@ -1009,7 +971,6 @@
+ 
+     return urlunparse((scheme, netloc, path, "", query, fragment))
+ 
+-
+ def get_auth_from_url(url):
+     """Given a url with authentication components, extract them into a tuple of
+     username,password.
+@@ -1025,7 +986,6 @@
+ 
+     return auth
+ 
+-
+ def check_header_validity(header):
+     """Verifies that header parts don't contain leading whitespace
+     reserved characters, or return characters.
+@@ -1035,7 +995,6 @@
+     name, value = header
+     _validate_header_part(header, name, 0)
+     _validate_header_part(header, value, 1)
+-
+ 
+ def _validate_header_part(header, header_part, header_validator_index):
+     if isinstance(header_part, str):
+@@ -1055,7 +1014,6 @@
+             f"character(s) in header {header_kind}: {header_part!r}"
+         )
+ 
+-
+ def urldefragauth(url):
+     """
+     Given a url remove the fragment and the authentication part.
+@@ -1071,7 +1029,6 @@
+     netloc = netloc.rsplit("@", 1)[-1]
+ 
+     return urlunparse((scheme, netloc, path, params, query, ""))
+-
+ 
+ def rewind_body(prepared_request):
+     """Move file pointer back to its recorded starting position

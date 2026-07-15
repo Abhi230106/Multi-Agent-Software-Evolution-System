@@ -1,0 +1,30 @@
+--- before.py
++++ after.py
+@@ -30,7 +30,6 @@
+     import cryptography
+     import OpenSSL
+ 
+-
+ def _implementation():
+     """Return a dict with the Python implementation and version.
+ 
+@@ -61,7 +60,6 @@
+         implementation_version = "Unknown"
+ 
+     return {"name": implementation, "version": implementation_version}
+-
+ 
+ def info():
+     """Generate information for a bug report."""
+@@ -121,11 +119,9 @@
+         },
+     }
+ 
+-
+ def main():
+     """Pretty-print the bug information as JSON."""
+     print(json.dumps(info(), sort_keys=True, indent=2))
+ 
+-
+ if __name__ == "__main__":
+     main()
