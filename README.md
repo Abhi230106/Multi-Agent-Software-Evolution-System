@@ -1,280 +1,93 @@
-# Multi-Agent Software Evolution Framework
+# Multi-Agent Software Evolution System
 
-An AI-powered multi-agent framework that automatically analyzes, refactors, validates, and evaluates software evolution across real Git commit histories using AST-based transformations and Large Language Models (LLMs).
+A set of small Python agents that read the real commit history of a project, work out where the code is under strain, refactor it, and then ask a local LLM to modernize it. I built it as a course project in NLP, using [psf/requests](https://github.com/psf/requests) as the test subject.
 
----
+Everything runs locally. The LLM step uses Qwen2.5-Coder 7B through Ollama, so there are no paid APIs and no model training.
 
-## Overview
+## How it works
 
-Software systems continuously evolve through thousands of commits, making manual code modernization expensive and time-consuming. This project proposes an autonomous multi-agent framework that extracts real-world Git commits, performs structural and semantic refactoring, validates correctness, evaluates improvements, and generates comprehensive reports and visualizations.
+Each agent is a standalone script that reads the JSON left behind by the agents before it and writes its own report into the commit's folder.
 
-The framework combines traditional static analysis with Large Language Models to modernize legacy code while preserving functionality.
+1. **Build the dataset** (`scripts/build_dataset.py`). Picks logic-heavy commits from a local clone of requests and saves a snapshot of the core source for each one.
+2. **Understand the change** (`code_understanding`). Summarizes what each commit touched.
+3. **Look for pressure** (`architecture_guardian`, `dependency_evolution`, `regression_risk`). Checks imports and structure, tracks dependencies coming and going, and estimates regression risk from the kind of change and whether tests moved with it.
+4. **Suggest and coordinate** (`refactor_suggestion`, `orchestrator`). Turns those signals into refactoring suggestions and a combined report per commit. `scripts/generate_decay_scores.py` and `scripts/plot_decay.py` turn the reports into a decay score over time.
+5. **Plan** (`refactor_planner`). Picks a refactoring strategy for each commit.
+6. **AST refactor** (`ast_refactor_engine`). Makes small, rule-based edits such as simplifying conditions and removing redundant comparisons.
+7. **LLM refactor** (`llm_refactor_agent`). Sends each file to Qwen2.5-Coder with instructions to improve readability while keeping behavior the same.
+8. **Validate and score** (`validation_agent`, `improvement_scoring`, `evaluation_metrics`). Parses every rewrite with Python's `ast` module, marks it safe, risky or failed, and rolls the numbers up into CSV, Excel and JSON tables.
+9. **Chart it** (`visualization/dashboard.py`). Draws validation, runtime and improvement charts.
 
----
+## Results
 
-## Key Features
+From `reports/evaluation_metrics.json`, on 34 commits from requests:
 
-- Automatic Git commit dataset extraction
-- AST-based structural refactoring
-- LLM-based semantic code modernization
-- Validation of refactored code
-- Software improvement scoring
-- Runtime and performance analysis
-- Automatic report generation
-- Interactive evaluation metrics
-- Visualization dashboard
-- Human-readable commit summaries
+| What | Value |
+|---|---|
+| Files rewritten by the LLM | 37 |
+| Rewrites that parsed as valid Python | 35 |
+| Rewrites that failed | 2 |
+| Average runtime per commit | about 124 seconds |
 
----
+The validation step checks that each rewrite still parses. It doesn't run the requests test suite, so "valid" here means syntactically sound, not proven to behave the same.
 
-## Framework Architecture
+## Running it
 
-```
-Git Repository
-      │
-      ▼
-Dataset Extraction Agent
-      │
-      ▼
-Planning Agent
-      │
-      ▼
-AST Refactoring Agent
-      │
-      ▼
-LLM Refactoring Agent
-      │
-      ▼
-Validation Agent
-      │
-      ▼
-Improvement Scoring Agent
-      │
-      ▼
-Evaluation Metrics Agent
-      │
-      ▼
-Visualization Dashboard
+You'll need Python 3.10 or newer, Git, and [Ollama](https://ollama.com).
+
+```bash
+pip install -r requirements.txt
+ollama pull qwen2.5-coder:7b
+
+cd multi_agent_software_evolution
+git clone https://github.com/psf/requests dataset/requests
+python scripts/build_dataset.py
 ```
 
----
+Then run the agents from the same folder, in this order:
 
-## Technologies Used
-
-- Python
-- AST (Abstract Syntax Tree)
-- Ollama
-- Qwen2.5-Coder 7B
-- Pandas
-- OpenPyXL
-- JSON
-- Git
-- VS Code Extension API
-
----
-
-## Project Pipeline
-
-### 1. Dataset Extraction
-
-The framework extracts real software evolution history from Git repositories.
-
-- Reads commit history
-- Selects logic-rich commits
-- Creates repository snapshots
-- Stores commit metadata
-
----
-
-### 2. Planning Agent
-
-Determines the refactoring strategy for each commit.
-
-Outputs:
-
-- refactor_plan.json
-
----
-
-### 3. AST Refactoring Agent
-
-Performs deterministic code transformations without changing software behavior.
-
-Examples include:
-
-- Simplifying conditional statements
-- Removing redundant comparisons
-- Improving code readability
-- Standardizing syntax
-
-Outputs:
-
-- Refactored Python files
-- AST reports
-
----
-
-### 4. LLM Refactoring Agent
-
-Uses Qwen2.5-Coder through Ollama to improve code quality while preserving functionality.
-
-Tasks include:
-
-- Modern Python syntax
-- Better naming
-- Cleaner logic
-- Improved maintainability
-
-Outputs:
-
-- *_llm.py
-- llm_refactor_report.json
-
----
-
-### 5. Validation Agent
-
-Ensures generated code remains syntactically correct and classifies files as:
-
-- Safe
-- Risky
-- Failed
-
-Outputs:
-
-- validation_report.json
-
----
-
-### 6. Improvement Scoring Agent
-
-Evaluates code quality improvements.
-
-Metrics include:
-
-- Readability
-- Maintainability
-- Structural improvements
-
-Outputs:
-
-- improvement_report.json
-
----
-
-### 7. Evaluation Metrics
-
-Aggregates project-wide statistics including:
-
-- Validation success
-- Runtime
-- Improvement rate
-- Files processed
-
-Outputs:
-
-- evaluation_metrics.json
-- commit_metrics_table.csv
-- commit_metrics_table.xlsx
-
----
-
-### 8. Visualization Dashboard
-
-Automatically generates charts illustrating:
-
-- Validation success
-- Runtime
-- Improvement statistics
-- Software evolution trends
-
----
-
-## Project Structure
-
-```
-dataset/
-│
-├── requests_dataset/
-│   ├── commits/
-│   ├── refactored_output/
-│   └── llm_refactored_output/
-│
-agents/
-│
-├── dataset_builder/
-├── planning_agent/
-├── ast_refactor_agent/
-├── llm_refactor_agent/
-├── validation_agent/
-├── improvement_scoring/
-└── evaluation_metrics/
-│
-reports/
-│
-├── evaluation_metrics.json
-├── commit_metrics_table.csv
-└── commit_metrics_table.xlsx
-│
-visualization/
-│
-├── validation_chart.png
-├── improvement_chart.png
-├── runtime_chart.png
-└── scale_chart.png
+```bash
+python agents/code_understanding/agent.py
+python agents/architecture_guardian/agent.py
+python agents/dependency_evolution/agent.py
+python agents/regression_risk/agent.py
+python agents/refactor_suggestion/agent.py
+python agents/orchestrator/agent.py
+python scripts/generate_decay_scores.py
+python agents/refactor_planner/agent.py
+python agents/ast_refactor_engine/agent.py
+python agents/llm_refactor_agent/agent.py
+python agents/validation_agent/agent.py
+python agents/improvement_scoring/agent.py
+python agents/evaluation_metrics/agent.py
+python visualization/dashboard.py
 ```
 
----
+The `vscode_plugin` folder has a small extension that runs the last five steps from inside VS Code.
 
-## Experimental Evaluation
+## What's in the repo
 
-The framework was evaluated using real commit histories extracted from the open-source Requests GitHub repository.
+```
+multi_agent_software_evolution/
+  agents/           one folder per agent
+  scripts/          dataset building and decay scoring
+  dataset/          commit snapshots and every agent's output for requests
+  reports/          final metrics tables
+  visualization/    dashboard script and charts
+  demo_trace/       one file followed through the whole pipeline
+  vscode_plugin/    VS Code extension
+```
 
-Evaluation included:
+## Ideas for later
 
-- Multiple real Git commits
-- Structural refactoring
-- LLM-assisted modernization
-- Automated validation
-- Runtime analysis
-- Improvement scoring
+- Run each project's own tests against the rewritten files
+- Try more than one model and compare them
+- Support languages other than Python
 
----
+## Author
 
-## Example Outputs
-
-Generated artifacts include:
-
-- Refactored Python source files
-- Validation reports
-- Improvement reports
-- Runtime statistics
-- Excel evaluation tables
-- Visualization charts
-
----
-
-## Future Enhancements
-
-- Multi-LLM support
-- Reinforcement Learning for strategy selection
-- Automatic regression testing
-- CI/CD integration
-- GitHub Pull Request generation
-- Multi-language support
-- Docker deployment
-- Cloud-based distributed execution
-
----
-
-## Authors
-
-**Abhiram Y**
-
-B.Tech Artificial Intelligence
-
----
+Abhiram Y, B.Tech in Artificial Intelligence, Amrita Vishwa Vidyapeetham
 
 ## License
 
-This project is developed for academic and research purposes.
+All rights reserved. You're welcome to read the code here, but please ask me before you use, copy or change any of it. The details are in [LICENSE](LICENSE).
